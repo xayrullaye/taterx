@@ -15,8 +15,8 @@ let elements = null;
 let cardElement = null;
 let stripeReady = false;
 
-// Try to initialize Stripe
-const STRIPE_KEY = 'pk_test_51xxxxxxxxxxxxx'; // Will be replaced with your real key
+// DEMO MODE: No real Stripe key needed for testing
+const STRIPE_KEY = null; // Set to null to use demo mode
 
 async function initializeStripe() {
     try {

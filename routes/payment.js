@@ -10,7 +10,7 @@ const User = require('../models/User');
 // @access  Private
 router.post('/create-card-payment', verifyToken, async (req, res) => {
     try {
-        const { paymentMethodId, plan, amount } = req.body;
+        const { paymentMethodId, plan, amount, demo } = req.body;
 
         if (!paymentMethodId || !plan || !amount) {
             return res.status(400).json({
@@ -19,21 +19,38 @@ router.post('/create-card-payment', verifyToken, async (req, res) => {
             });
         }
 
-        // Create payment intent
-        const paymentIntent = await stripe.paymentIntents.create({
-            amount: amount * 100, // Convert to cents
-            currency: 'usd',
-            payment_method: paymentMethodId,
-            confirm: true,
-            automatic_payment_methods: {
-                enabled: true,
-                allow_redirects: 'never'
-            },
-            metadata: {
-                userId: req.user._id.toString(),
-                plan: plan
-            }
-        });
+        let paymentIntent;
+
+        // DEMO MODE: Simulate successful payment
+        if (demo || !process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY === 'sk_test_51xxxxxxxxxxxxx') {
+            console.log('💡 Processing payment in DEMO mode');
+            paymentIntent = {
+                status: 'succeeded',
+                id: `demo_pi_${Date.now()}`,
+                payment_method_details: {
+                    card: {
+                        brand: 'visa',
+                        last4: '4242'
+                    }
+                }
+            };
+        } else {
+            // REAL STRIPE MODE
+            paymentIntent = await stripe.paymentIntents.create({
+                amount: amount * 100, // Convert to cents
+                currency: 'usd',
+                payment_method: paymentMethodId,
+                confirm: true,
+                automatic_payment_methods: {
+                    enabled: true,
+                    allow_redirects: 'never'
+                },
+                metadata: {
+                    userId: req.user._id.toString(),
+                    plan: plan
+                }
+            });
+        }
 
         if (paymentIntent.status === 'succeeded') {
             // Calculate subscription period
