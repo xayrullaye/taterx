@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TATErx</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/checkout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <div class="container">
+                <a href="/" class="logo">TATE<span class="logo-accent">rx</span></a>
+                <div class="secure-badge">🔒 Secure Checkout</div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="checkout-grid">
+                <!-- Left Side - Payment Form -->
+                <div class="payment-section">
+                    <h1>Complete Your Purchase</h1>
+                    <p class="subtitle">Join 155,000+ students escaping the matrix</p>
+
+                    <!-- Plan Selection -->
+                    <div class="plan-selector">
+                        <h2>Select Your Plan</h2>
+                        <div class="plan-options">
+                            <div class="plan-option" data-plan="monthly" data-price="99">
+                                <input type="radio" name="plan" id="monthly" value="monthly" checked>
+                                <label for="monthly">
+                                    <div class="plan-header">
+                                        <span class="plan-name">Monthly</span>
+                                        <span class="plan-price">$99<span class="period">/mo</span></span>
+                                    </div>
+                                    <p class="plan-desc">Cancel anytime. No commitment.</p>
+                                </label>
+                            </div>
+
+                            <div class="plan-option popular" data-plan="yearly" data-price="999">
+                                <span class="popular-badge">BEST VALUE - Save $189</span>
+                                <input type="radio" name="plan" id="yearly" value="yearly">
+                                <label for="yearly">
+                                    <div class="plan-header">
+                                        <span class="plan-name">Yearly</span>
+                                        <span class="plan-price">$999<span class="period">/yr</span></span>
+                                    </div>
+                                    <p class="plan-desc">Only $83/month when paid annually</p>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div class="payment-methods-section">
+                        <h2>Choose Payment Method</h2>
+                        <div class="payment-tabs">
+                            <button class="payment-tab active" data-method="card">
+                                <img src="/images/card-icon.svg" alt="Card">
+                                Credit / Debit Card
+                            </button>
+                            <button class="payment-tab" data-method="crypto">
+                                <img src="/images/crypto-icon.svg" alt="Crypto">
+                                Cryptocurrency
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Payment Form -->
+                    <div id="cardPaymentForm" class="payment-form active">
+                        <div class="accepted-cards">
+                            <img src="/images/visa.svg" alt="Visa">
+                            <img src="/images/mastercard.svg" alt="Mastercard">
+                            <img src="/images/amex.svg" alt="American Express">
+                            <img src="/images/discover.svg" alt="Discover">
+                        </div>
+
+                        <form id="paymentForm">
+                            <div class="form-group">
+                                <label for="cardName">Cardholder Name</label>
+                                <input 
+                                    type="text" 
+                                    id="cardName" 
+                                    placeholder="John Doe"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="card-element">Card Information</label>
+                                <div id="card-element" class="card-element">
+                                    <!-- Stripe Card Element will be inserted here -->
+                                </div>
+                                <div id="card-errors" class="card-errors"></div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="country">Country</label>
+                                    <select id="country" required>
+                                        <option value="">Select Country</option>
+                                        <option value="US">United States</option>
+                                        <option value="GB">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="DE">Germany</option>
+                                        <option value="FR">France</option>
+                                        <option value="IT">Italy</option>
+                                        <option value="ES">Spain</option>
+                                        <option value="NL">Netherlands</option>
+                                        <option value="SE">Sweden</option>
+                                        <option value="NO">Norway</option>
+                                        <option value="DK">Denmark</option>
+                                        <option value="FI">Finland</option>
+                                        <option value="PL">Poland</option>
+                                        <option value="BR">Brazil</option>
+                                        <option value="MX">Mexico</option>
+                                        <option value="AR">Argentina</option>
+                                        <option value="CL">Chile</option>
+                                        <option value="CO">Colombia</option>
+                                        <option value="IN">India</option>
+                                        <option value="SG">Singapore</option>
+                                        <option value="MY">Malaysia</option>
+                                        <option value="TH">Thailand</option>
+                                        <option value="PH">Philippines</option>
+                                        <option value="ID">Indonesia</option>
+                                        <option value="VN">Vietnam</option>
+                                        <option value="AE">UAE</option>
+                                        <option value="SA">Saudi Arabia</option>
+                                        <option value="ZA">South Africa</option>
+                                        <option value="NG">Nigeria</option>
+                                        <option value="KE">Kenya</option>
+                                        <option value="EG">Egypt</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="zipCode">ZIP / Postal Code</label>
+                                    <input 
+                                        type="text" 
+                                        id="zipCode" 
+                                        placeholder="12345"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <button type="submit" class="checkout-button" id="cardPayButton">
+                                <span class="button-text">Complete Payment</span>
+                                <span class="button-loader" style="display: none;">Processing...</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Crypto Payment Form -->
+                    <div id="cryptoPaymentForm" class="payment-form">
+                        <div class="crypto-options">
+                            <h3>Select Cryptocurrency</h3>
+                            <div class="crypto-grid">
+                                <button class="crypto-option" data-crypto="bitcoin">
+                                    <img src="/images/bitcoin.svg" alt="Bitcoin">
+                                    <span>Bitcoin (BTC)</span>
+                                </button>
+                                <button class="crypto-option" data-crypto="ethereum">
+                                    <img src="/images/ethereum.svg" alt="Ethereum">
+                                    <span>Ethereum (ETH)</span>
+                                </button>
+                                <button class="crypto-option" data-crypto="usdt">
+                                    <img src="/images/usdt.svg" alt="USDT">
+                                    <span>Tether (USDT)</span>
+                                </button>
+                                <button class="crypto-option" data-crypto="usdc">
+                                    <img src="/images/usdc.svg" alt="USDC">
+                                    <span>USD Coin (USDC)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="cryptoPaymentDetails" class="crypto-payment-details" style="display: none;">
+                            <div class="crypto-info">
+                                <p class="crypto-amount">Amount: <span id="cryptoAmount">0.0025 BTC</span></p>
+                                <p class="crypto-note">Send exactly this amount to the address below:</p>
+                            </div>
+
+                            <div class="crypto-address-box">
+                                <div class="qr-code">
+                                    <div id="qrCode"></div>
+                                </div>
+                                <div class="address-container">
+                                    <label>Payment Address:</label>
+                                    <div class="address-display">
+                                        <input type="text" id="cryptoAddress" readonly value="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa">
+                                        <button class="copy-button" onclick="copyAddress()">Copy</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="crypto-warning">
+                                <p>⚠️ <strong>Important:</strong> Send only the selected cryptocurrency to this address. Sending any other coin may result in permanent loss.</p>
+                                <p>After payment, your subscription will be activated within 10 minutes.</p>
+                            </div>
+
+                            <button class="checkout-button" id="cryptoVerifyButton">
+                                I've Sent the Payment
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="security-badges">
+                        <div class="badge-item">
+                            <span class="badge-icon">🔒</span>
+                            <span>SSL Encrypted</span>
+                        </div>
+                        <div class="badge-item">
+                            <span class="badge-icon">✓</span>
+                            <span>PCI Compliant</span>
+                        </div>
+                        <div class="badge-item">
+                            <span class="badge-icon">💳</span>
+                            <span>100% Secure</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Order Summary -->
+                <div class="summary-section">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="summary-item">
+                            <span>TATErx Access</span>
+                            <span id="planType">Monthly</span>
+                        </div>
+
+                        <div class="summary-features">
+                            <div class="feature">✓ Access to ALL 10+ campuses</div>
+                            <div class="feature">✓ Live coaching sessions daily</div>
+                            <div class="feature">✓ 24/7 community support</div>
+                            <div class="feature">✓ Step-by-step courses</div>
+                            <div class="feature">✓ Real-world assignments</div>
+                            <div class="feature">✓ Certificate upon completion</div>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-item total">
+                            <span>Total</span>
+                            <span class="total-price">$<span id="totalPrice">99</span></span>
+                        </div>
+
+                        <div class="money-back-guarantee">
+                            <div class="guarantee-icon">✓</div>
+                            <div class="guarantee-text">
+                                <strong>30-Day Money-Back Guarantee</strong>
+                                <p>Not satisfied? Get a full refund within 30 days.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="/images/tate-quote.jpg" alt="Andrew Tate" class="testimonial-avatar">
+                            <div>
+                                <strong>Andrew Tate</strong>
+                                <span>Founder, TATErx</span>
+                            </div>
+                        </div>
+                        <blockquote>
+                            "The matrix has you believe that being broke is normal. It's not. You deserve wealth, and I'm going to show you exactly how to get it."
+                        </blockquote>
+                    </div>
+
+                    <div class="stats-mini">
+                        <div class="stat-mini">
+                            <strong>155,000+</strong>
+                            <span>Active Students</span>
+                        </div>
+                        <div class="stat-mini">
+                            <strong>$2M+</strong>
+                            <span>Earned by Students</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/checkout-fixed.js"></script>
+</body>
+</html>

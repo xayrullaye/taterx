@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - TATErx</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <div class="logo">TATE<span class="logo-accent">rx</span></div>
+                <h1>Join TATErx</h1>
+                <p>Start your journey to financial freedom</p>
+            </div>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            name="firstName" 
+                            placeholder="John"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            name="lastName" 
+                            placeholder="Doe"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="Choose a username"
+                        required
+                        minlength="3"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your.email@example.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Minimum 6 characters"
+                        required
+                        minlength="6"
+                    >
+                    <div class="password-strength" id="passwordStrength"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        placeholder="Re-enter your password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" required>
+                        <span>I agree to the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-button" id="signupButton">
+                    <span class="button-text">Create Account</span>
+                    <span class="button-loader" style="display: none;">Creating...</span>
+                </button>
+
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="auth-redirect">
+                    <p>Already have an account? <a href="/login">Login here</a></p>
+                </div>
+
+                <div class="back-home">
+                    <a href="/">← Back to home</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+        const signupForm = document.getElementById('signupForm');
+        const signupButton = document.getElementById('signupButton');
+        const buttonText = signupButton.querySelector('.button-text');
+        const buttonLoader = signupButton.querySelector('.button-loader');
+        const passwordInput = document.getElementById('password');
+        const passwordStrength = document.getElementById('passwordStrength');
+
+        // Password strength indicator
+        passwordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            let strength = '';
+            let color = '';
+
+            if (password.length === 0) {
+                passwordStrength.textContent = '';
+                return;
+            }
+
+            if (password.length < 6) {
+                strength = 'Weak';
+                color = '#ef4444';
+            } else if (password.length < 10) {
+                strength = 'Medium';
+                color = '#f59e0b';
+            } else {
+                strength = 'Strong';
+                color = '#10b981';
+            }
+
+            passwordStrength.textContent = `Password strength: ${strength}`;
+            passwordStrength.style.color = color;
+        });
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const terms = document.getElementById('terms').checked;
+
+            // Validate
+            if (!username || !email || !password) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (username.length < 3) {
+                showNotification('Username must be at least 3 characters', 'error');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showNotification('Please enter a valid email', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+
+            if (!terms) {
+                showNotification('Please accept the terms and conditions', 'error');
+                return;
+            }
+
+            // Show loading
+            buttonText.style.display = 'none';
+            buttonLoader.style.display = 'inline';
+            signupButton.disabled = true;
+
+            try {
+                const response = await apiCall('/api/auth/signup', 'POST', {
+                    username,
+                    email,
+                    password,
+                    firstName,
+                    lastName
+                });
+
+                if (response.success) {
+                    // Store token and user data
+                    localStorage.setItem('token', response.token);
+                    localStorage.setItem('user', JSON.stringify(response.user));
+
+                    showNotification('Account created successfully! Redirecting...', 'success');
+
+                    // Redirect to checkout page
+                    setTimeout(() => {
+                        window.location.href = '/checkout';
+                    }, 1000);
+                } else {
+                    throw new Error(response.message || 'Signup failed');
+                }
+            } catch (error) {
+                showNotification(error.message || 'Signup failed. Please try again.', 'error');
+                
+                // Hide loading
+                buttonText.style.display = 'inline';
+                buttonLoader.style.display = 'none';
+                signupButton.disabled = false;
+            }
+        });
+
+        // Check if already logged in
+        if (checkAuth()) {
+            window.location.href = '/dashboard';
+        }
+    </script>
+</body>
+</html>

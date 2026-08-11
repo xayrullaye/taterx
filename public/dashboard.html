@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TATErx</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <nav class="dashboard-nav">
+                <div class="logo">TATE<span class="logo-accent">rx</span></div>
+                <div class="nav-user">
+                    <span class="user-name" id="userName">Welcome</span>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="container">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Welcome to TATErx</h1>
+                    <p>You now have access to all 10+ campuses. Time to escape the matrix.</p>
+                </div>
+                <div class="subscription-badge">
+                    <span class="badge-label">Status:</span>
+                    <span class="badge-value active" id="subscriptionStatus">Active</span>
+                </div>
+            </section>
+
+            <!-- Quote Section -->
+            <section class="quote-section">
+                <div class="quote-card">
+                    <img src="/images/tate-quote.jpg" alt="Andrew Tate" class="quote-avatar">
+                    <blockquote>
+                        <p>"Success is not owned, it's rented. And the rent is due every single day. You have the tools now. Use them."</p>
+                        <cite>— Andrew Tate</cite>
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- Campuses Grid -->
+            <section class="dashboard-campuses">
+                <h2>Your Campuses</h2>
+                <p class="section-subtitle">Choose a campus to start learning</p>
+
+                <div class="campuses-grid">
+                    <a href="/campus/crypto" class="campus-card-link">
+                        <div class="campus-card">
+                            <div class="campus-icon">💰</div>
+                            <h3>Crypto Trading</h3>
+                            <p>Master cryptocurrency markets</p>
+                            <div class="campus-stats">
+                                <span>45 Lessons</span>
+                                <span>•</span>
+                                <span>12h content</span>
+                            </div>
+                            <div class="campus-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/campus/content" class="campus-card-link">
+                        <div class="campus-card">
+                            <div class="campus-icon">🎥</div>
+                            <h3>Content Creation</h3>
+                            <p>Build your personal brand</p>
+                            <div class="campus-stats">
+                                <span>38 Lessons</span>
+                                <span>•</span>
+                                <span>10h content</span>
+                            </div>
+                            <div class="campus-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/campus/marketing" class="campus-card-link">
+                        <div class="campus-card">
+                            <div class="campus-icon">📊</div>
+                            <h3>Strategic Marketing</h3>
+                            <p>Master modern marketing</p>
+                            <div class="campus-stats">
+                                <span>42 Lessons</span>
+                                <span>•</span>
+                                <span>14h content</span>
+                            </div>
+                            <div class="campus-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/campus/ecommerce" class="campus-card-link">
+                        <div class="campus-card">
+                            <div class="campus-icon">🛍️</div>
+                            <h3>E-Commerce</h3>
+                            <p>Build profitable stores</p>
+                            <div class="campus-stats">
+                                <span>50 Lessons</span>
+                                <span>•</span>
+                                <span>16h content</span>
+                            </div>
+                            <div class="campus-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/campus/fitness" class="campus-card-link">
+                        <div class="campus-card">
+                            <div class="campus-icon">💪</div>
+                            <h3>Fitness & Health</h3>
+                            <p>Transform your physique</p>
+                            <div class="campus-stats">
+                                <span>35 Lessons</span>
+                                <span>•</span>
+                                <span>9h content</span>
+                            </div>
+                            <div class="campus-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/campus/freelancing" class="campus-card-link">
+                        <div class="campus-card">
+                            <div class="campus-icon">💻</div>
+                            <h3>Freelancing</h3>
+                            <p>Build your freelance empire</p>
+                            <div class="campus-stats">
+                                <span>32 Lessons</span>
+                                <span>•</span>
+                                <span>8h content</span>
+                            </div>
+                            <div class="campus-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">0% Complete</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Community Section -->
+            <section class="community-section">
+                <div class="community-card">
+                    <h2>Join the Community</h2>
+                    <p>Connect with 155,000+ students worldwide. Share wins, ask questions, network with winners.</p>
+                    <button class="btn-community">Access Community</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+        // Check authentication
+        if (!checkAuth()) {
+            window.location.href = '/login';
+        }
+
+        // Load user data
+        const user = JSON.parse(localStorage.getItem('user'));
+        
+        if (user) {
+            document.getElementById('userName').textContent = `Welcome, ${user.username}!`;
+            
+            // Check subscription status
+            if (user.subscription.status !== 'active') {
+                showNotification('Your subscription is not active. Please complete payment.', 'info');
+                setTimeout(() => {
+                    window.location.href = '/checkout';
+                }, 3000);
+            } else {
+                document.getElementById('subscriptionStatus').textContent = 'Active ✓';
+            }
+        }
+
+        // Load user progress from API
+        async function loadProgress() {
+            try {
+                const response = await apiCall('/api/user/profile');
+                if (response.success && response.user.progress) {
+                    // Update progress bars based on user data
+                    console.log('User progress:', response.user.progress);
+                }
+            } catch (error) {
+                console.error('Failed to load progress:', error);
+            }
+        }
+
+        loadProgress();
+    </script>
+</body>
+</html>
